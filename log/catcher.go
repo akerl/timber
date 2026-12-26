@@ -1,7 +1,8 @@
+//revive:disable-next-line:package-naming
 package log
 
 type panicCatcher struct{}
 
-func (p panicCatcher) Catch(err error) {
+func (panicCatcher) Catch(err error) {
 	panic(err)
 }

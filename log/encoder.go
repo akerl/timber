@@ -1,3 +1,4 @@
+//revive:disable-next-line:package-naming
 package log
 
 import (
@@ -10,7 +11,7 @@ import (
 
 type stringEncoder struct{}
 
-func (s stringEncoder) Encode(e events.Event) (string, error) {
+func (stringEncoder) Encode(e events.Event) (string, error) {
 	var b strings.Builder
 	var res string
 	_, err := b.WriteString(e.Time.Format(time.RFC3339))

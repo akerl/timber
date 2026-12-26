@@ -1,3 +1,4 @@
+//revive:disable-next-line:package-naming
 package log
 
 import (
@@ -5,6 +6,8 @@ import (
 
 	"github.com/akerl/timber/v2/log/levels"
 )
+
+const messageField = "msg"
 
 // Logger carries template event fields and allows for logging events
 type Logger struct {
@@ -32,22 +35,22 @@ func (l Logger) Debug(fields map[string]string) {
 
 // InfoMsg logs an event at the INFO level with a string message
 func (l Logger) InfoMsg(msg string) {
-	l.Info(map[string]string{"msg": msg})
+	l.Info(map[string]string{messageField: msg})
 }
 
 // DebugMsg logs an event at the DEBUG level with a string message
 func (l Logger) DebugMsg(msg string) {
-	l.Debug(map[string]string{"msg": msg})
+	l.Debug(map[string]string{messageField: msg})
 }
 
 // InfoMsgf logs an event at the INFO level with a formatted string message
 func (l Logger) InfoMsgf(msg string, args ...interface{}) {
-	l.Info(map[string]string{"msg": fmt.Sprintf(msg, args...)})
+	l.Info(map[string]string{messageField: fmt.Sprintf(msg, args...)})
 }
 
 // DebugMsgf logs an event at the DEBUG level with a formatted string message
 func (l Logger) DebugMsgf(msg string, args ...interface{}) {
-	l.Debug(map[string]string{"msg": fmt.Sprintf(msg, args...)})
+	l.Debug(map[string]string{messageField: fmt.Sprintf(msg, args...)})
 }
 
 func (l Logger) log(lvl levels.Level, fields map[string]string) {

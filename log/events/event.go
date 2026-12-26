@@ -1,3 +1,4 @@
+// Package events defines metadata about a log event
 package events
 
 import (

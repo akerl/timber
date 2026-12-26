@@ -1,3 +1,4 @@
+//revive:disable-next-line:package-naming
 package log
 
 import (
@@ -7,7 +8,7 @@ import (
 
 type stderrWriter struct{}
 
-func (s stderrWriter) Write(str string) error {
+func (stderrWriter) Write(str string) error {
 	_, err := fmt.Fprintln(os.Stderr, str)
 	return err
 }

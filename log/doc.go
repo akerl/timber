@@ -1,7 +1,7 @@
 // Package log provides an intentionally barebones logging system. It is
 // designed to allow packages to expose additional information that may be
-// valuable to developers, without having that information clutter the experience
-// for end users.
+// valuable to developers, without having that information clutter the
+// experience for end users.
 //
 // As a package developer, create a Logger object by calling GetLogger with a
 // name that identifies your package.
@@ -18,11 +18,13 @@
 // logging. InfoMsg() and DebugMsg() are wrappers around that, for simple logs
 // whose only key is "msg".
 //
-// Additionally, the Logger object supports setting Fields, which will be applied
-// to any events logged via that Logger.
+// Additionally, the Logger object supports setting Fields, which will be
+// applied to any events logged via that Logger.
 //
 // By default, no logs are ever displayed. To change the verbosity level, set
 // the "LOG_LEVEL" environment variable to either "INFO" or "DEBUG". Setting it
-// to INFO will show only Info level messages; setting it to DEBUG will show both
-// Info and Debug level messages.
+// to INFO will show only Info level messages; setting it to DEBUG will show
+// both Info and Debug level messages.
+//
+//revive:disable-next-line:package-naming
 package log

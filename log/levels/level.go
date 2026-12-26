@@ -1,3 +1,4 @@
+// Package levels defines log levels and details about their structure
 package levels
 
 // Level describes a log verbosity level
